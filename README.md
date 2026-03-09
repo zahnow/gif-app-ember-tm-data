@@ -1,4 +1,4 @@
-# GIF App (Ember version)
+# GIF App (tm-data version)
 
 A full-stack application for browsing, sharing, commenting on, and rating GIFs. This application features a modern React frontend built with Next.js and Chakra UI, and a Node.js backend with Express.
 
