@@ -47,6 +47,9 @@ importers:
       '@coschedule/tm-data-client':
         specifier: ^6.1.0
         version: 6.1.0
+      '@ember/jquery':
+        specifier: ^1.1.0
+        version: 1.1.0
       '@ember/optional-features':
         specifier: ^2.2.0
         version: 2.2.0
@@ -918,6 +921,10 @@ packages:
 
   '@ember/edition-utils@1.2.0':
     resolution: {integrity: sha512-VmVq/8saCaPdesQmftPqbFtxJWrzxNGSQ+e8x8LLe3Hjm36pJ04Q8LeORGZkAeOhldoUX9seLGmSaHeXkIqoog==}
+
+  '@ember/jquery@1.1.0':
+    resolution: {integrity: sha512-zePT3LiK4/2bS4xafrbOlwoLJrDFseOZ95OOuVDyswv8RjFL+9lar+uxX6+jxRb0w900BcQSWP/4nuFSK6HXXw==}
+    engines: {node: 8.* || >= 10.*}
 
   '@ember/optional-features@2.2.0':
     resolution: {integrity: sha512-a1OQ+w9vDvMXd9BNA9r779yr8MAPguGaMGbIeTMPWACeWBdD6bACBB5iKE3gNyrJAYKMq2wab6BKmRFS3Qw3hw==}
@@ -5014,6 +5021,9 @@ packages:
   jose@6.1.0:
     resolution: {integrity: sha512-TTQJyoEoKcC1lscpVDCSsVgYzUDg/0Bt3WE//WiTPK6uOCQC2KZS4MpugbMWt/zyjkopgZoXhZuCi00gLudfUA==}
 
+  jquery@3.7.1:
+    resolution: {integrity: sha512-m4avr8yL8kmFN8psrbFFFmB/If14iN5o9nw/NgnnM+kybDJpRsAynV2BsfpTYrTRysYUdADVD7CkUUizgkpLfg==}
+
   js-base64@3.7.8:
     resolution: {integrity: sha512-hNngCeKxIUQiEUN3GPJOkz4wF/YvdUdbNL9hsBcMQTkKzboD7T/q3OYOuuPZLUE6dBxSGpwhk5mwuDud7JVAow==}
 
@@ -8487,6 +8497,17 @@ snapshots:
       - supports-color
 
   '@ember/edition-utils@1.2.0': {}
+
+  '@ember/jquery@1.1.0':
+    dependencies:
+      broccoli-funnel: 2.0.2
+      broccoli-merge-trees: 3.0.2
+      ember-cli-babel: 7.26.11
+      ember-cli-version-checker: 3.1.3
+      jquery: 3.7.1
+      resolve: 1.22.10
+    transitivePeerDependencies:
+      - supports-color
 
   '@ember/optional-features@2.2.0':
     dependencies:
@@ -13875,6 +13896,8 @@ snapshots:
       supports-color: 8.1.1
 
   jose@6.1.0: {}
+
+  jquery@3.7.1: {}
 
   js-base64@3.7.8: {}
 

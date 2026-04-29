@@ -31,6 +31,7 @@
     "@babel/eslint-parser": "^7.28.0",
     "@babel/plugin-proposal-decorators": "^7.28.0",
     "@coschedule/tm-data-client": "^6.1.0",
+    "@ember/jquery": "^1.1.0",
     "@ember/optional-features": "^2.2.0",
     "@ember/test-helpers": "^5.2.2",
     "@embroider/macros": "^1.18.1",
