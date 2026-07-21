@@ -15,6 +15,10 @@ module.exports = function (environment) {
     },
     CLIENT_SECRET: process.env.CLIENT_SECRET,
 
+    cosConfig: {
+      api_endpoint: 'http://localhost:3001/api',
+    },
+
     APP: {
       // Here you can pass flags/options to your application instance
       // when it is created
