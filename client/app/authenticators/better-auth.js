@@ -3,7 +3,7 @@ import BaseAuthenticator from 'ember-simple-auth/authenticators/base';
 export default class BetterAuthAuthenticator extends BaseAuthenticator {
   async authenticate(email, password) {
     const response = await fetch(
-      'http://localhost:3001/api/auth/sign-in/email',
+      '/api/auth/sign-in/email',
       {
         method: 'POST',
         headers: {
@@ -45,7 +45,7 @@ export default class BetterAuthAuthenticator extends BaseAuthenticator {
   async invalidate() {
     // Call the logout endpoint
     try {
-      await fetch('http://localhost:3001/api/auth/sign-out', {
+      await fetch('/api/auth/sign-out', {
         method: 'POST',
         credentials: 'include',
       });

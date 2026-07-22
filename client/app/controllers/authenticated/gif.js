@@ -6,11 +6,31 @@ import { inject as service } from '@ember/service';
 export default class GifController extends Controller {
   @service router;
   @service session;
+  @service('tm-data') tmData;
 
-  @tracked userRating = this.model?.rating || 0;
+  @tracked userRating = 0;
 
   get currentUserId() {
     return this.session.data.authenticated.user.id;
+  }
+
+  // The current user's rating record for this gif, or null. Ratings are a
+  // live record array (0 or 1 items) scoped to the user by the server.
+  get ratingRecord() {
+    const ratings = this.model?.ratings;
+    return ratings && ratings.length ? ratings.objectAt(0) : null;
+  }
+
+  // tm-data records/arrays are self-referential thenables, so we drive them
+  // with jQuery-deferred `.then(done, fail)` callbacks rather than await.
+  refreshOnSuccess() {
+    return [
+      () => this.router.refresh(),
+      (error) => {
+        console.error('tm-data operation failed:', error);
+        alert('Something went wrong. Please try again.');
+      },
+    ];
   }
 
   @action
@@ -19,95 +39,45 @@ export default class GifController extends Controller {
   }
 
   @action
-  async submitRating() {
+  submitRating() {
     const gifId = this.model.gif.id;
-    try {
-      const response = await fetch(
-        `http://localhost:3001/api/ratings/${gifId}`,
-        {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ rating: Number(this.userRating) }),
-          credentials: 'include',
-        },
-      );
-      if (!response.ok) {
-        throw new Error('Failed to submit rating');
-      }
-      this.router.refresh();
-    } catch (error) {
-      console.error('Error submitting rating:', error);
-      alert('Failed to submit rating. Please try again.');
+    const existing = this.ratingRecord;
+    const [done, fail] = this.refreshOnSuccess();
+
+    if (existing) {
+      existing.set('rating', Number(this.userRating));
+      existing.saveRecord().then(done, fail);
+    } else {
+      const rating = this.tmData
+        .get('Rating')
+        .createRecord({ gif_id: gifId, rating: Number(this.userRating) });
+      rating.saveRecord().then(done, fail);
     }
   }
 
   @action
-  async deleteRating() {
-    const gifId = this.model.gif.id;
-    try {
-      const response = await fetch(
-        `http://localhost:3001/api/ratings/${gifId}`,
-        {
-          method: 'DELETE',
-          credentials: 'include',
-        },
-      );
-      if (!response.ok) {
-        throw new Error('Failed to delete rating');
-      }
-      this.userRating = 0; // Reset the userRating
-      this.router.refresh();
-    } catch (error) {
-      console.error('Error deleting rating:', error);
-      alert('Failed to delete rating. Please try again.');
+  deleteRating() {
+    const existing = this.ratingRecord;
+    if (!existing) {
+      return;
     }
+    const [, fail] = this.refreshOnSuccess();
+    existing.deleteRecord().then(() => {
+      this.userRating = 0;
+      this.router.refresh();
+    }, fail);
   }
 
   @action
-  async deleteComment(comment) {
-    try {
-      const response = await fetch(
-        `http://localhost:3001/api/comments/${comment.comment.id}`,
-        {
-          method: 'DELETE',
-          credentials: 'include',
-        },
-      );
-
-      if (!response.ok) {
-        throw new Error('Failed to delete comment');
-      }
-
-      this.router.refresh();
-    } catch (error) {
-      console.error('Error deleting comment:', error);
-      alert('Failed to delete comment. Please try again.');
-    }
+  deleteComment(comment) {
+    const [done, fail] = this.refreshOnSuccess();
+    comment.deleteRecord().then(done, fail);
   }
 
   @action
-  async saveComment(commentId, newCommentText) {
-    try {
-      const response = await fetch(
-        `http://localhost:3001/api/comments/${commentId}`,
-        {
-          method: 'PUT',
-          headers: {
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({ comment: newCommentText }),
-          credentials: 'include',
-        },
-      );
-      if (!response.ok) {
-        throw new Error('Failed to update comment');
-      }
-      this.router.refresh();
-    } catch (error) {
-      console.error('Error updating comment:', error);
-      alert('Failed to update comment. Please try again.');
-    }
+  saveComment(comment, newCommentText) {
+    const [done, fail] = this.refreshOnSuccess();
+    comment.set('comment', newCommentText);
+    comment.saveRecord().then(done, fail);
   }
 }

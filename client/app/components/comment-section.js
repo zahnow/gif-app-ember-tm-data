@@ -6,6 +6,7 @@ import { inject as service } from '@ember/service';
 export default class CommentSectionComponent extends Component {
   @service router;
   @service session;
+  @service('tm-data') tmData;
 
   @tracked newComment = '';
 
@@ -15,7 +16,7 @@ export default class CommentSectionComponent extends Component {
   }
 
   @action
-  async submitComment() {
+  submitComment() {
     if (this.newComment.trim() === '') {
       return; // Prevent empty comments
     }
@@ -23,25 +24,21 @@ export default class CommentSectionComponent extends Component {
     const gifId = this.args.gifId;
     const comment = this.newComment;
 
-    try {
-      const response = await fetch('http://localhost:3001/api/comments', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ gifId, comment }),
-        credentials: 'include',
-      });
+    // tm-data records are self-referential thenables, so use jQuery-deferred
+    // `.then(done, fail)` callbacks rather than await (which never settles).
+    const record = this.tmData
+      .get('Comment')
+      .createRecord({ gif_id: gifId, comment });
 
-      if (!response.ok) {
-        throw new Error('Failed to add comment');
-      }
-
-      this.newComment = '';
-      this.router.refresh();
-    } catch (error) {
-      console.error('Error adding comment:', error);
-      alert('Failed to add comment. Please try again.');
-    }
+    record.saveRecord().then(
+      () => {
+        this.newComment = '';
+        this.router.refresh();
+      },
+      (error) => {
+        console.error('Error adding comment:', error);
+        alert('Failed to add comment. Please try again.');
+      },
+    );
   }
 }

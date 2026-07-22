@@ -1,13 +1,22 @@
 <div>
   <h1>Register</h1>
 
+  {{#if this.errorMessage}}
+    <div class="error-message">
+      {{this.errorMessage}}
+    </div>
+  {{/if}}
+
   <form {{on "submit" this.handleRegister}}>
     <div class="form-group">
-      <label for="username">Username:</label>
+      <label for="username">Email:</label>
       <Input
         @id="username"
+        @type="email"
         @value={{this.username}}
-        @placeholder="Enter username"
+        @placeholder="Enter email"
+        {{on "input" this.updateUsername}}
+        disabled={{this.isLoading}}
       />
     </div>
 
@@ -18,6 +27,8 @@
         @type="password"
         @value={{this.password}}
         @placeholder="Enter password"
+        {{on "input" this.updatePassword}}
+        disabled={{this.isLoading}}
       />
     </div>
 
@@ -28,10 +39,18 @@
         @type="password"
         @value={{this.confirmPassword}}
         @placeholder="Confirm password"
+        {{on "input" this.updateConfirmPassword}}
+        disabled={{this.isLoading}}
       />
     </div>
 
-    <button type="submit">Register</button>
+    <button type="submit" disabled={{this.isLoading}}>
+      {{#if this.isLoading}}
+        Registering...
+      {{else}}
+        Register
+      {{/if}}
+    </button>
   </form>
 
   <p>

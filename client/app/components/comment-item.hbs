@@ -7,9 +7,9 @@
     <button {{on "click" this.saveEdit}}>Save</button>
     <button {{on "click" this.cancelEdit}}>Cancel</button>
   {{else}}
-    {{@comment.comment.comment}}
+    {{@comment.comment}}
     -
-    {{@comment.user}}
+    {{@comment.user_name}}
 
     {{#if this.isAuthor}}
       <button {{on "click" this.startEdit}}>Edit</button>

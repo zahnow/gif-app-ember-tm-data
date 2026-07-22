@@ -2,7 +2,11 @@
 <img src={{@model.gif.images.original.url}} alt="GIF Image" />
 
 <h2>Your Rating</h2>
-<p>Rating: {{@model.rating}}/5</p>
+{{#each @model.ratings as |r|}}
+  <p>Rating: {{r.rating}}/5</p>
+{{else}}
+  <p>Rating: 0/5</p>
+{{/each}}
 <input
   type="number"
   min="1"

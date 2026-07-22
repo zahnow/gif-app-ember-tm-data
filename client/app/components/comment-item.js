@@ -7,7 +7,7 @@ export default class CommentItemComponent extends Component {
   @tracked editedComment = '';
 
   get isAuthor() {
-    return this.args.currentUserId === this.args.comment.comment.userId;
+    return this.args.currentUserId === this.args.comment.user_id;
   }
 
   @action
@@ -18,7 +18,7 @@ export default class CommentItemComponent extends Component {
   @action
   startEdit() {
     this.isEditing = true;
-    this.editedComment = this.args.comment.comment.comment;
+    this.editedComment = this.args.comment.comment;
   }
 
   @action
@@ -28,7 +28,7 @@ export default class CommentItemComponent extends Component {
 
   @action
   saveEdit() {
-    this.args.onSave(this.args.comment.comment.id, this.editedComment);
+    this.args.onSave(this.args.comment, this.editedComment);
     this.isEditing = false;
   }
 

@@ -10,8 +10,7 @@ export default class SearchRoute extends Route {
   async model(params) {
     const searchTerm = params.q || 'test';
     let response = await fetch(
-      'http://localhost:3001/api/gifs/search?q=' +
-        encodeURIComponent(searchTerm),
+      '/api/gifs/search?q=' + encodeURIComponent(searchTerm),
       {
         credentials: 'include',
       },

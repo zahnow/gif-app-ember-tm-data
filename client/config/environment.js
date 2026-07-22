@@ -16,7 +16,10 @@ module.exports = function (environment) {
     CLIENT_SECRET: process.env.CLIENT_SECRET,
 
     cosConfig: {
-      api_endpoint: 'http://localhost:3001/api',
+      // Relative so requests are same-origin and proxied to the API by the
+      // Ember dev server (see the client `start` script). This lets the
+      // session cookie ride along on tm-data-client's XHR requests.
+      api_endpoint: '/api',
     },
 
     APP: {
